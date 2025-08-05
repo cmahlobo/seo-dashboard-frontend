@@ -13,10 +13,14 @@ export default function SEODashboard() {
 
     try {
       const response = await fetch(
-        `https://seo-audit-api-github.onrender.com/audit?url=${encodeURIComponent(
-          url
-        )}&keyword=${encodeURIComponent(keyword)}`
-      );
+  `https://seo-audit-api-github.onrender.com/audit?url=${encodeURIComponent(
+    url
+  )}&keyword=${encodeURIComponent(keyword)}`,
+  {
+    method: "POST"
+  }
+);
+
       const data = await response.json();
       setResult(data);
     } catch (error) {
